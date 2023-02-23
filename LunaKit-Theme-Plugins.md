@@ -1,11 +1,3 @@
-# Custom Stage Plugins
-
-LunaKit is designed to support custom map makers, and as such supports custom stage plugins! This allows instant warping between any map file that a custom stage may add!  
-
-more info soon lol
-
-# Custom Theme Plugins
-
 LunaKit supports custom themes from the SD card, designed to be as easy as possible for people to create brand new looks however they like it
 
 - [Built-in Themes](#built-in-themes)
