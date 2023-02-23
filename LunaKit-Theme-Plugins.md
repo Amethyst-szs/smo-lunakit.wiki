@@ -3,7 +3,7 @@ LunaKit supports custom themes from the SD card, designed to be as easy as possi
 - [Built-in Themes](#built-in-themes)
 - [Creating Custom Themes](#creating-custom-themes)
 
-## Built-in Themes
+# Built-in Themes
 - Default Theme
 ![Default](https://user-images.githubusercontent.com/62185604/220538410-4a39eac2-be2a-4a73-a573-31fa5d28f5d7.png)
 - Dark Theme
@@ -15,7 +15,7 @@ LunaKit supports custom themes from the SD card, designed to be as easy as possi
 - and High Contrast Theme
 ![High Contrast](https://user-images.githubusercontent.com/62185604/220538502-51c27ad2-a305-4bde-a266-4200b07c1c95.png)
 
-## Creating Custom Themes
+# Creating Custom Themes
 Start by navigating to LunaKit/LKData/Themes on your PC. In this folder you will find all built-in themes for LunaKit, and where you can make your own theme!
 ![Themes Folder](https://user-images.githubusercontent.com/62185604/220539884-1adb3500-64a7-431e-b28b-8d37b0c7be71.png)
 
