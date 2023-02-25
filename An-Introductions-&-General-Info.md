@@ -7,24 +7,13 @@ If you're here to create plugins or modify LunaKit, look at the sidebar! There y
 
 # Contents
 - [Controls](#controls)
-- Features
-  - Parameter Editor
-    - Primitive Rendering
-    - Health Editor
-    - Outfit Editor
-    - Progression Editor
-  - Info Viewer
-    - Player Information
-  - Memory Manager
-  - FPS Window
-  - Home Bar
-    - File
-    - Settings
-    - Windows
-    - Kingdoms
-    - Stages
-    - Extras
-- Building
+- [Features](#features)
+  - [Home Bar](#home-bar)
+  - [Parameter Editor](#parameter-editor)
+  - [Info Viewer](#info-viewer)
+  - [Memory Manager](#memory-manager)
+  - [FPS Window](#fps-window)
+- [Building from Source](#building-from-source)
 
 # Controls  
 Open the interface by holding ZR + R and tapping L  
@@ -34,18 +23,38 @@ Navigate interface with a mouse
 # Features
 LunaKit features a large variety of different tools and features to help everyone from players to speedrunners to glitch hunters to developers! This section will break down each and every feature that LunaKit has to offer!  
 
+## Home Bar
+![Screenshot](https://user-images.githubusercontent.com/62185604/221371785-e55d53d7-c857-4109-a101-fb5c8991465d.png)  
+The home bar is always present on the top of the screen when you have the LunaKit interface open and it features 6 distinct features accessible on a dime
+- Game save file shortcuts
+- Settings/Cheats
+- Customizing the LunaKit interface
+- Warp to Kingdoms
+- Warp to Custom Stages
+- Extras and Testing Tools  
+
+Each one of these menus are designed to be very simple to navigate, however additional details about [custom themes](https://github.com/Amethyst-szs/smo-lunakit/wiki/LunaKit-Theme-Plugins) and [custom stages](https://github.com/Amethyst-szs/smo-lunakit/wiki/Custom-Stage-Support) can be found in their respective pages
+
 ## Parameter Editor
-Welcome to the LunaKit Parameter Editor! This window is compilation of different settings related to the player and the game, as well as the Primitive Rendering functionality of LunaKit. (include screenshot here)  
+![Screenshot](https://user-images.githubusercontent.com/62185604/221371720-35dd2367-ded4-4060-b9d1-0f1266224731.png)  
+This window is a compilation of different settings related to the player, save file, and also the game's primitive rendering system! This window features tool tips to inform you of anything that you may not have known!
 
-### Primitive Rendering Tab
-This tab of the Parameter Editor allows displaying different parts of the game visually using Primitives (basic shapes).
+## Info Viewer
+This window is not complete at the time of writing! Will update with more information soon!
 
-### Health Editor Tab
-The Health Editor is super helpful when testing different parts of the game in order to test sections at different amounts of health, or disable taking damage. This page also has options to kill the player if needed as well as enabling Kids Mode (Assist Mode) and changing how the health meter is drawn!
+## Memory Manager
+![Screenshot](https://user-images.githubusercontent.com/62185604/221372353-24a2576e-78aa-4ce7-9e63-812647d080d6.png)  
+The Memory Manager window is a fast way of viewing lots of information about the game and system's RAM
+- Actor Kit (Total loaded objects in the stage compared to the max amount, more detailed actor info found in the Actor Browser window)
+- Station Heap (This heap of memory is initialized right as the game is, this heap is used for LunaKit itself)
+- Sequence Heap (Lot's of general game data loaded outside of the current stage or currently loaded assets)
+- Scene Heap (All memory related to the currently loaded stage)
+- Scene Resource Heap (All assets loaded into memory by the current stage, not the the WorldList)
+- World Resource Heap (All assets loaded by the WorldList to persist between stages inside that specific world)
 
-### Outfit Editor Tab
-The new fastest way to change outfits in SMO! Without needing a closet or any other slow way of changing outfits, you can now select any outfit in the game instantly and quickly reload the stage with the new outfit equipped.
+## FPS Window
+![Screenshot](https://user-images.githubusercontent.com/62185604/221372405-649d102d-ecf4-41ca-8711-b809b7730012.png)  
+Very basic FPS display/graph, what more do I say here?
 
-### Progression (Ship) Tab
-
-WRITING MORE LATER THANKU BYE
+# Building from Source
+More info soon!
