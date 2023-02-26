@@ -38,7 +38,7 @@ LunaKit is a C++ add-on to Super Mario Odyssey, built off of [CraftyBoss's ImGui
   - Adding features
   - Disclaimer
 
-- Settings (savedata/DevGuiSettings)
+- Settings (settings/DevGuiSettings and settings/HooksSettings)
   - What are these settings?
   - Why not just use standard variables?
   - How to add a new setting
