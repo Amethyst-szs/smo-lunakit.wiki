@@ -12,53 +12,52 @@ LunaKit is a C++ add-on to Super Mario Odyssey, built off of [CraftyBoss's ImGui
   - [update() vs. updateDisplay() in manager](#update-vs-updatedisplay-in-manager)
   - [Anchors](#anchors)
 
-- Windows (windows/WindowBase)
-  - What is a window
-  - Creating a window class
-  - Adding a window to LunaKit
-  - Anchored vs. Non-anchored
-  - update() vs. updateDisplay() in windows
-  - Window Config
-  - Misc
+- [Windows (windows/WindowBase)](#windows)
+  - [What is a window](#what-is-a-window)
+  - [Creating a window class](#creating-a-window-class)
+  - [Adding a window to LunaKit](#adding-a-window-to-lunakit)
+  - [update() vs. updateDisplay() in windows](#update-vs-updatedisplay-in-windows)
+  - [Anchored vs. Non-anchored](#anchored-vs-non-anchored)
+  - [Window Config](#window-config)
 
-- Categories (categories/CategoryBase)
-  - What is a category
-  - Creating a category
-  - Adding a category to a window
-  - Good practices for categories
-  - update() vs. updateDisplay() in categories
+- [Categories (categories/CategoryBase)](#categories)
+  - [What is a category](#what-is-a-category)
+  - [Creating a category](#creating-a-cateogry)
+  - [Adding a category to a window](#adding-a-category-to-a-window)
+  - [Good practices for categories](#good-practices-for-categories)
+  - [update() vs. updateDisplay() in categories](##update-vs-updatedisplay-in-categories)
 
-- Home Bar Items (homemenu/HomeMenuBase)
-  - What is the home bar
-  - What is a home bar item
-  - Creating a home bar item
-  - Adding a home bar item
-  - Recursion (Dos and donts)
+- [Home Bar Items (homemenu/HomeMenuBase)](#home-bar-items)
+  - [What is the home bar](#what-is-the-home-bar)
+  - [What is a home bar item](#what-is-a-home-bar-item)
+  - [Creating a home bar item](#creating-a-home-bar-item)
+  - [Adding a home bar item](#adding-a-home-bar-item)
+  - [Recursion (Dos and Donts)](#recursion-dos-and-donts)
 
-- Primitives (DevGuiPrimitive)
-  - What is the Primitive Renderer?
-  - Adding new renderer types
-  - Disclaimer
+- [Primitives (DevGuiPrimitive)](#primitives)
+  - [What is the Primitive Renderer](#what-is-the-primitive-renderer)
+  - [Adding new renderer types](#adding-new-renderer-types)
 
-- Settings (settings/DevGuiSettings and settings/HooksSettings)
-  - What are these settings?
-  - Why not just use standard variables?
-  - How to add a new setting
-  - How to access your setting
+- [Settings (settings/DevGuiSettings and settings/HooksSettings)](#settings)
+  - [What are these settings](#what-are-these-settings)
+  - [Why not just use standard variables](#why-not-just-use-standard-variables)
+  - [How to add a new setting](#how-to-add-a-new-setting)
+  - [How to access your setting](#how-to-access-your-setting)
+  - [Adding settings hooks](#adding-settings-hooks)
 
-- Theme (theme/DevGuiTheme)
-  - What are themes?
-  - Creating custom themes
-  - How does the theme loader work?
+- [Theme (theme/DevGuiTheme)](#themes)
+  - [What are themes](#what-are-themes)
+  - [Creating custom themes](#creating-custom-themes)
+  - [How does the theme loader work](#how-does-the-theme-loader-work)
 
-- Save Data (savedata/DevGuiSaveData)
-  - What is the LunaKit save data?
-  - Where is the LunaKit save data?
-  - Understanding file writing
-  - Editing save's read/write
-  - Important disclaimer!
+- [Save Data (savedata/DevGuiSaveData)](#save-data)
+  - [What is the LunaKit save data](#what-is-the-lunakit-save-data)
+  - [Where is the LunaKit save data](#where-is-the-lunakit-save-data)
+  - [Understanding file writing](#understanding-file-writing)
+  - [Editing save read write](#editing-save-read-write)
+  - [Important disclaimer](#important-disclaimer)
 
-- Initialization (main.cpp)
+- [Initialization (main.cpp)](#initalization)
 
 
 # Manager (DevGuiManager)
