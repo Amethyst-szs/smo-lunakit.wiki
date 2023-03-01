@@ -4,19 +4,20 @@ _Last updated Feb. 25th 2023_
 
 LunaKit is a C++ add-on to Super Mario Odyssey, built off of [CraftyBoss's ImGui ExLaunch Base Repo](https://github.com/CraftyBoss/SMO-Exlaunch-Base/tree/imgui). This program is designed to be extremely modular and customizable for adding or editing its features. Every major element of LunaKit will be covered in this documentation wiki page, please refer to the table of contents below OR click the links in the code itself to jump straight to that part of the documentation
 
-- Manager (DevGuiManager)
-  - General Information
-  - Current Application Version
-  - Adding Windows
-  - Adding Home Bar Tabs
-  - update() vs. updateDisplay()
-  - Anchors
+- [Manager (DevGuiManager)](#manager-devguimanager)
+  - [General Information](#general-information)
+  - [Current Application Version](#current-application-version)
+  - [Adding Windows to list](#adding-windows-to-list)
+  - [Adding Home Bar Tabs to list](#adding-home-bar-tabs-to-list)
+  - [update() vs. updateDisplay() in manager](#update-vs-updatedisplay-in-manager)
+  - [Anchors](#anchors)
 
 - Windows (windows/WindowBase)
   - What is a window
   - Creating a window class
   - Adding a window to LunaKit
   - Anchored vs. Non-anchored
+  - update() vs. updateDisplay() in windows
   - Window Config
   - Misc
 
@@ -25,6 +26,7 @@ LunaKit is a C++ add-on to Super Mario Odyssey, built off of [CraftyBoss's ImGui
   - Creating a category
   - Adding a category to a window
   - Good practices for categories
+  - update() vs. updateDisplay() in categories
 
 - Home Bar Items (homemenu/HomeMenuBase)
   - What is the home bar
@@ -35,7 +37,7 @@ LunaKit is a C++ add-on to Super Mario Odyssey, built off of [CraftyBoss's ImGui
 
 - Primitives (DevGuiPrimitive)
   - What is the Primitive Renderer?
-  - Adding features
+  - Adding new renderer types
   - Disclaimer
 
 - Settings (settings/DevGuiSettings and settings/HooksSettings)
@@ -58,4 +60,30 @@ LunaKit is a C++ add-on to Super Mario Odyssey, built off of [CraftyBoss's ImGui
 
 - Initialization (main.cpp)
 
-ACTUAL DOCS COMING SOON! THANKU
+
+# Manager (DevGuiManager)
+
+## General Information
+The DevGuiManager (LunaKit Manager) is the root class that controls every other part of LunaKit. Edits to this class are required to add nearly any new features, including new windows and home bar tabs.  
+This class is a singleton, meaning there is only one static instance of it that exists at all times (initalized in the game's **GameSystem::init** function, hook found in main.cpp)
+
+## Current Application Version
+LunaKit's current version is found at the very top of the DevGuiManager header as **LUNAKITVERSION**  
+![Code screenshot](https://user-images.githubusercontent.com/62185604/222203487-1b38cf01-a36e-425d-8065-1a23a745cb1f.png)  
+It is recommended this string is updated to a new value any time a new feature/major change is added (new window, new feature, major overhaul, ect.) _This is not just as a note of current version for developers!!_ The current version is used to make sure the LunaKit save data is never using outdated information and causing issues.
+
+## Adding Windows to list
+Update this! In the process of replacing manual copy-paste-y constructor and push with template factory function
+
+## Adding Home Bar Tabs to list
+Update this! In the process of replacing manual copy-paste-y constructor and push with template factory function
+
+## update() vs. updateDisplay() in manager
+![Code screenshot](https://user-images.githubusercontent.com/62185604/222207655-3d807516-708c-4fa5-abc9-341c1b059bf1.png)  
+The manager runs two seperate update functions during a frame, **update()** and **updateDisplay()**. Here are the key differences between these functions:  
+  
+**update()**: Update is called every frame off of the HakoniwaSequence hook, mainly used to execute code that affects the game. A good example of this is setting a boolean on clicking a box in updateDisplay(), and then handling that interaction in update(). In the update function, you have no control over the ImGui display and it is not recommended to try and use anything from the ImGui library in this function. It's worth noting that home menu tabs do NOT have standard update functions, everything set by those tabs should be run during the display update. _This function is always called every frame, even if the interface is closed_  
+  
+**updateDisplay()**: This function is called far later during ImGui's drawing process and is responsible for rendering every window, home menu tab, and everything else visual. Most features share updateDisplay functions that are called off of the manager including Windows, Home Tabs, and Categories. You can add your own code into this through classes that inherit from these classes and override their updateDisplay functions. _This function is not called if the interface is closed (hiding the windows with the left stick does not count as closed, code will still be run)_  
+
+## Anchors
