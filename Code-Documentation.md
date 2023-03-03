@@ -185,4 +185,13 @@ Non-Anchored Windows: Creating a non-anchored window is a good bit more complex.
 This example picks a corner not already occupied and sets the position and size based on where everything else has been positioned. If you (for some reason) wanted a small window in the dead center of the screen, you can easily do that by setting the position and scale to preset vectors and avoid calculations based on the anchor. Depends on a case by case basis.
 
 ## Window Config
-Window Config is an additional struct included in every window (through the member `mConfig`)  WRITE MORE LATER OKAY BYE (THESE DOCS TAKE SO LONG TO WRITEEEEE)
+Window Config is an additional struct included in every window (through the member `mConfig`) Modifying the parameters in this struct will change how your window is drawn.  
+
+_It is not recommended to modify these parameters outside of the `setupAnchor()` function since it's not guaranteed the window will get updated with the changed parameters until the anchor is refreshed_  
+
+To learn more about the window config's parameters, check the in-line code docs! You can find it near the top of the WindowBase.h header
+
+# Categories
+
+## What is a category?
+(coming soon)
