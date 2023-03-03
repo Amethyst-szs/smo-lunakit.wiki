@@ -146,7 +146,7 @@ createWindow<WindowBase>("Window Name", true/false: isActiveByDefault, true/fals
 The class in <> will determine what type of window is being created  
 The window name string will determine the name of each window in the title bar (VERY IMPORTANT EVERY WINDOW HAS A UNIQUE NAME!!)  
 The `isActiveByDefault` boolean determines if (on a blank/new LunaKit save file) if the window is already open  
-The `isInAnchorList` boolean determines if space should be made for this window when creating the list of anchored windows. [More info on anchors here](#anchors)
+The `isInAnchorList` boolean determines if space should be made for this window when creating the list of anchored windows. [More info on anchors here](#anchors)  
 The `anchorPages` integer sets how much space will be given for your window (IF ANCHORED). Most windows should use 1 here, but if you need more room, this can be increased.  
 
 ## Anchored vs. Non-Anchored
