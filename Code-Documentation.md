@@ -27,16 +27,15 @@ LunaKit is a C++ add-on to Super Mario Odyssey, built off of [CraftyBoss's ImGui
   - [Adding a home bar item](#adding-a-home-bar-item)
   - [Recursion (Dos and Donts)](#recursion-dos-and-donts)
 
-- [Primitives (DevGuiPrimitive)](#primitives)
-  - [What is the Primitive Renderer](#what-is-the-primitive-renderer)
-  - [Adding new renderer types](#adding-new-renderer-types)
-
 - [Settings (settings/DevGuiSettings and settings/HooksSettings)](#settings)
   - [What are these settings](#what-are-these-settings)
   - [Why not just use standard variables](#why-not-just-use-standard-variables)
   - [How to add a new setting](#how-to-add-a-new-setting)
   - [How to access your setting](#how-to-access-your-setting)
   - [Adding settings hooks](#adding-settings-hooks)
+
+- [Primitives (DevGuiPrimitive)](#primitives)
+  - [What is the Primitive Renderer](#what-is-the-primitive-renderer)
 
 - [Theme (theme/DevGuiTheme)](#themes)
   - [What are themes](#what-are-themes)
@@ -108,7 +107,8 @@ _[Jump to table of contents](#welcome-to-the-lunakit-docs)_
 ## What is a window?
 Every LunaKit window is a box inheriting from the WindowBase class and registered in the windows array of the DevGuiManger. _Note this excludes the home bar despite technically being a window, and includes both anchored and non-anchored windows, essentially any window class registered in the manager's window PtrArray_   
 
-Windows have two update functions, `updateWin()` and `tryUpdateWinDisplay()`, for more information on these, check the [update() vs. updateDisplay()](#update-vs-updatedisplay) docs above!
+Windows have two update functions, `updateWin()` and `tryUpdateWinDisplay()`, for more information on these, check the [update() vs. updateDisplay()](#update-vs-updatedisplay) docs above!  
+_[Jump to table of contents](#welcome-to-the-lunakit-docs)_
 
 ## Creating a Window Class
 Creating a window class is designed to be quite simple, only needing to override four functions for most functionality.  Each window has four main functions intended to be overridden by child classes, the **constructor**, **updateWin**, **tryUpdateWinDisplay**, and **setupAnchor**  
@@ -147,6 +147,7 @@ The window name string will determine the name of each window in the title bar (
 The `isActiveByDefault` boolean determines if (on a blank/new LunaKit save file) if the window is already open  
 The `isInAnchorList` boolean determines if space should be made for this window when creating the list of anchored windows. [More info on anchors here](#anchors)  
 The `anchorPages` integer sets how much space will be given for your window (IF ANCHORED). Most windows should use 1 here, but if you need more room, this can be increased.  
+_[Jump to table of contents](#welcome-to-the-lunakit-docs)_
 
 ## Anchored vs. Non-Anchored
 There are two types of windows, anchored and non-anchored.  
@@ -181,21 +182,24 @@ Non-Anchored Windows: Creating a non-anchored window is a good bit more complex.
     ImGui::SetWindowSize(mConfig.mSize);
 ```
 
-This example picks a corner not already occupied and sets the position and size based on where everything else has been positioned. If you (for some reason) wanted a small window in the dead center of the screen, you can easily do that by setting the position and scale to preset vectors and avoid calculations based on the anchor. Depends on a case by case basis.
+This example picks a corner not already occupied and sets the position and size based on where everything else has been positioned. If you (for some reason) wanted a small window in the dead center of the screen, you can easily do that by setting the position and scale to preset vectors and avoid calculations based on the anchor. Depends on a case by case basis.  
+_[Jump to table of contents](#welcome-to-the-lunakit-docs)_
 
 ## Window Config
 Window Config is an additional struct included in every window (through the member `mConfig`) Modifying the parameters in this struct will change how your window is drawn.  
 
 _It is not recommended to modify these parameters outside of the `setupAnchor()` function since it's not guaranteed the window will get updated with the changed parameters until the anchor is refreshed_  
 
-To learn more about the window config's parameters, check the in-line code docs! You can find it near the top of the WindowBase.h header
+To learn more about the window config's parameters, check the in-line code docs! You can find it near the top of the WindowBase.h header  
+_[Jump to table of contents](#welcome-to-the-lunakit-docs)_
 
 # Categories
 
 ## What is a category
 A category is a sub-menu within windows. Windows are not required to have categories, but if they do, they will be added to a list within the window and it will automatically draw a list of tabs, each tab being your different category classes.  
 
-These are just a built in way of abstracting code for windows into separate boxes if appropriate for the window.
+These are just a built in way of abstracting code for windows into separate boxes if appropriate for the window.  
+_[Jump to table of contents](#welcome-to-the-lunakit-docs)_
 
 ## Creating a category
 In order to make a category, you'll want to make a new header and source file for your category. _It's recommended that you sort your categories into folders for each window! Technically, any category can be added to any window, so keeping it organized for each window is strongly recommended._  
@@ -215,6 +219,7 @@ private:
 ```
 
 For information on the two different update functions, read the [update() vs. updateDisplay()](#update-vs-updatedisplay) docs from the manager. If your code only displays information without editing anything, it is likely you don't need to override the `updateCat()` func.  
+_[Jump to table of contents](#welcome-to-the-lunakit-docs)_
 
 ## Adding a category to a window
 In order to implement a category, you'll want to view your window's constructor! By default, category functionality is disabled on windows and all writing to the window is handled by the window itself, however adding a category to the list will make the window a category window and automatically use the code from each category.  
@@ -224,12 +229,14 @@ In order to add a category, add the following to the constructor:
 createCategory<CategoryClass>("Cat Name", "Cat Description");
 ```
 
-Within the <>s, you'll want the class of the category you are creating, and the two parameters are just a name and description for your category. It's recommended to keep both the name and description as short as possible. 
+Within the <>s, you'll want the class of the category you are creating, and the two parameters are just a name and description for your category. It's recommended to keep both the name and description as short as possible.  
+_[Jump to table of contents](#welcome-to-the-lunakit-docs)_
 
 # Home Bar Items
 
 ## What is the home bar
-The home bar is the bar of drop downs at the very top of the screen whenever the interface is active. Home Bar Items are classes that add and run each button in this menu. It's not recommended to make too many different items to avoid making the list of options too long. If something isn't needed have quick access for all users, it's likely better as a window than a home menu item.
+The home bar is the bar of drop downs at the very top of the screen whenever the interface is active. Home Bar Items are classes that add and run each button in this menu. It's not recommended to make too many different items to avoid making the list of options too long. If something isn't needed have quick access for all users, it's likely better as a window than a home menu item.  
+_[Jump to table of contents](#welcome-to-the-lunakit-docs)_
 
 ## Creating a home bar item
 Each item is a separate class in a separate header and source file. In order to create a new home bar item, make a new header and use this as a reference:
@@ -244,14 +251,76 @@ private:
 };
 ```
 
-One key note is that home bars do NOT share the functionality of windows of having a update and updateDisplay as separate functions. This is due to the fact that all functionality from these are triggered on click or setting flags, not something that needed to be run every frame like windows.
+One key note is that home bars do NOT share the functionality of windows of having a update and updateDisplay as separate functions. This is due to the fact that all functionality from these are triggered on click or setting flags, not something that needed to be run every frame like windows.  
+_[Jump to table of contents](#welcome-to-the-lunakit-docs)_
 
 ## Adding a home bar item
 Using a home bar item into the interface requires pushing your class into the bar list. Head to the Manager class and go to the first function in the source, `DevGuiManager::createElements()`. You'll need to add a new call to `createHomeMenuItem<>()`, which looks like this:
 ```cpp
 createHomeMenuItem<HomeMenuClass>("Header Name");
 ```
-Within the <>s, you'll want the class of the item you are creating, and the parameter determines the name of the item in the home bar.
+Within the <>s, you'll want the class of the item you are creating, and the parameter determines the name of the item in the home bar.  
+_[Jump to table of contents](#welcome-to-the-lunakit-docs)_
 
 ## Recursion (Dos and Donts)
-COMING SOON THANKU
+When working with menu items, it's extremely common to want to include sub menus, however this process is slightly more complicated in LunaKit than standard ImGui for a few reasons.  
+
+Note 1 - addMenu(): When creating a sub menu, typically you would call `ImGui::BeginMenu()`, however when using this menu setup you want to call the HomeMenuBase.h protected function `addMenu()` IF this is the first sub menu layer. This exists to preserve font size into sub menus. By default ImGui does not preserve font size into sub-menus, however this function should only be used on the first layer otherwise the font will continuously increase size.  
+
+Note 2 - Avoid too many layers: Fitting everything you want into a home menu item can be challenging due to space. Keep in mind that the more layers you add, the further down and to the right the user is going to go, eventually going off screen and not being accessible. Try to design smartly and avoid too many layers / infinitely repeating menus.  
+_[Jump to table of contents](#welcome-to-the-lunakit-docs)_
+
+# Settings
+
+## What are these settings
+The DevGuiSettings class is designed to hold simple toggles that are persistent between game sessions and included in the "Settings" [home bar](#home-bar-items) tab. Any setting in this class can be accessed and modified from anywhere, and is automatically added to the menu and written to the save (unless specifically told not to save!)  
+_[Jump to table of contents](#welcome-to-the-lunakit-docs)_
+
+## Why not just use standard variables
+Each setting is stored as a `DevGuiSettingsEntry` inside a PtrArray which is a member of `DevGuiSettings`. In order to access your different settings, you need to use the functions on the main `DevGuiSettings` class. This may seem over complicated compared to just adding a boolean member to whatever class is using it, but this system has some key advantages
+- Instantly supports saving
+- Instantly can be added to the interface
+- Allows access from anywhere (read and write)
+
+This means adding any new settings to the list is a breeze for everybody, making new options and cheats easier than ever!  
+_[Jump to table of contents](#welcome-to-the-lunakit-docs)_
+
+## How to add a new setting
+In order to add a new setting, access the source file for `DevGuiSettings` and view the constructor (located as the first function in the file). You'll need to add a new call to the `registerNewSetting()` function, an example of which is shown below.
+```cpp
+registerNewSetting(isEnabledByDefault: true/false, isSave: true/false, "Setting Name");
+```
+
+Once this is added, the setting will automatically be added to the menu and (if requested) the save file!  
+_[Jump to table of contents](#welcome-to-the-lunakit-docs)_
+
+## How to access your setting
+There are a lot of helper functions to access your setting in different ways, below is a breakdown of each:
+
+```cpp
+bool getStateByName(const char* settingName);
+void setStateByName(const char* settingName, bool newState);
+void toggleStateByName(const char* settingName);
+```
+These are quick ways to get info or modify your setting by it's name! For example, if you made a setting titled "Super Jump" you can then get the state of your setting by calling `getStateByName("Super Jump");`
+
+```cpp
+bool getStateByIdx(int idx) { return mSettings.at(idx)->isTrue(); }
+bool* getStatePtrByIdx(int idx) { return mSettings.at(idx)->getValuePtr(); }
+void setStateByIdx(int idx, bool state) { return mSettings.at(idx)->setValue(state); }
+const char* getNameByIdx(int idx) { return mSettings.at(idx)->getName(); }
+```
+These allow getting info or modifying all settings by their position in the list. This is not the recommended way to handle individual settings due to the fact that the order of the settings is likely to change over time, but is instead recommended for iterating over every setting in the list. Speaking of iterating over every setting:
+
+```cpp
+DevGuiSettingsEntry* getSettingEntry(int idx) { return mSettings.at(idx); }
+int getTotalSettings() { return mSettings.size(); }
+```
+These functions are more general tools intended for iterating over the entire list, including the ability to get a SettingsEntry in it's entirety by index and the total size of the list.  
+_[Jump to table of contents](#welcome-to-the-lunakit-docs)_
+
+# Primitives
+
+## What is the Primitive Renderer
+The primitive renderer is a built in feature of al (Action Library) that can be used in Mario Odyssey to draw basic debug shapes on top of the game world. LunaKit has a system in place for handling the primitive renderer, existing as DevGuiPrimitive. This feature is (at the time of writing) not particularly robust. In the future, it would be ideal to include an API that you can push different objects to and the rendering would be handled automatically, but this is a future feature that does not currently exist. If you want to expand the functionality of this feature, please refer to the code itself!  
+_[Jump to table of contents](#welcome-to-the-lunakit-docs)_
