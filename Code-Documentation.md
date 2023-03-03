@@ -18,14 +18,13 @@ LunaKit is a C++ add-on to Super Mario Odyssey, built off of [CraftyBoss's ImGui
 
 - [Categories (categories/CategoryBase)](#categories)
   - [What is a category](#what-is-a-category)
-  - [Creating a category](#creating-a-cateogry)
+  - [Creating a category](#creating-a-category)
   - [Adding a category to a window](#adding-a-category-to-a-window)
-  - [Good practices for categories](#good-practices-for-categories)
 
 - [Home Bar Items (homemenu/HomeMenuBase)](#home-bar-items)
   - [What is the home bar](#what-is-the-home-bar)
-  - [What is a home bar item](#what-is-a-home-bar-item)
   - [Creating a home bar item](#creating-a-home-bar-item)
+  - [Adding a home bar item](#adding-a-home-bar-item)
   - [Recursion (Dos and Donts)](#recursion-dos-and-donts)
 
 - [Primitives (DevGuiPrimitive)](#primitives)
@@ -193,5 +192,66 @@ To learn more about the window config's parameters, check the in-line code docs!
 
 # Categories
 
-## What is a category?
-(coming soon)
+## What is a category
+A category is a sub-menu within windows. Windows are not required to have categories, but if they do, they will be added to a list within the window and it will automatically draw a list of tabs, each tab being your different category classes.  
+
+These are just a built in way of abstracting code for windows into separate boxes if appropriate for the window.
+
+## Creating a category
+In order to make a category, you'll want to make a new header and source file for your category. _It's recommended that you sort your categories into folders for each window! Technically, any category can be added to any window, so keeping it organized for each window is strongly recommended._  
+
+Each category class looks roughly like this:
+```cpp
+class CategoryCustom : public CategoryBase {
+public:
+    CategoryCustom(const char* catName, const char* catDesc);
+
+    void updateCat() override;
+    void updateCatDisplay() override;
+
+private:
+    // Parameters or private functions go here
+};
+```
+
+For information on the two different update functions, read the [update() vs. updateDisplay()](#update-vs-updatedisplay) docs from the manager. If your code only displays information without editing anything, it is likely you don't need to override the `updateCat()` func.  
+
+## Adding a category to a window
+In order to implement a category, you'll want to view your window's constructor! By default, category functionality is disabled on windows and all writing to the window is handled by the window itself, however adding a category to the list will make the window a category window and automatically use the code from each category.  
+
+In order to add a category, add the following to the constructor:
+```cpp
+createCategory<CategoryClass>("Cat Name", "Cat Description");
+```
+
+Within the <>s, you'll want the class of the category you are creating, and the two parameters are just a name and description for your category. It's recommended to keep both the name and description as short as possible. 
+
+# Home Bar Items
+
+## What is the home bar
+The home bar is the bar of drop downs at the very top of the screen whenever the interface is active. Home Bar Items are classes that add and run each button in this menu. It's not recommended to make too many different items to avoid making the list of options too long. If something isn't needed have quick access for all users, it's likely better as a window than a home menu item.
+
+## Creating a home bar item
+Each item is a separate class in a separate header and source file. In order to create a new home bar item, make a new header and use this as a reference:
+```cpp
+class HomeMenuCustom : public HomeMenuBase {
+public:
+    HomeMenuCustom(DevGuiManager* parent, const char* menuName);
+
+    void updateMenu() override;
+private:
+    // Members and functions only accessible here
+};
+```
+
+One key note is that home bars do NOT share the functionality of windows of having a update and updateDisplay as separate functions. This is due to the fact that all functionality from these are triggered on click or setting flags, not something that needed to be run every frame like windows.
+
+## Adding a home bar item
+Using a home bar item into the interface requires pushing your class into the bar list. Head to the Manager class and go to the first function in the source, `DevGuiManager::createElements()`. You'll need to add a new call to `createHomeMenuItem<>()`, which looks like this:
+```cpp
+createHomeMenuItem<HomeMenuClass>("Header Name");
+```
+Within the <>s, you'll want the class of the item you are creating, and the parameter determines the name of the item in the home bar.
+
+## Recursion (Dos and Donts)
+COMING SOON THANKU
