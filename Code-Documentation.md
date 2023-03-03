@@ -1,21 +1,18 @@
 # Welcome to the LunaKit Docs
 
-_Last updated March 1st 2023_  
+_Last updated March 3rd 2023_  
 
 LunaKit is a C++ add-on to Super Mario Odyssey, built off of [CraftyBoss's ImGui ExLaunch Base Repo](https://github.com/CraftyBoss/SMO-Exlaunch-Base/tree/imgui). This program is designed to be extremely modular and customizable for adding or editing its features. Every major element of LunaKit will be covered in this documentation wiki page, please refer to the table of contents below OR click the links in the code itself to jump straight to that part of the documentation
 
 - [Manager (DevGuiManager)](#manager-devguimanager)
   - [General Information](#general-information)
   - [Current Application Version](#current-application-version)
-  - [Adding Windows to list](#adding-windows-to-list)
-  - [Adding Home Bar Tabs to list](#adding-home-bar-tabs-to-list)
-  - [update() vs. updateDisplay() in manager](#update-vs-updatedisplay-in-manager)
+  - [update() vs. updateDisplay()](#update-vs-updatedisplay)
   - [Anchors](#anchors)
 
 - [Windows (windows/WindowBase)](#windows)
   - [What is a window](#what-is-a-window)
   - [Creating a window class](#creating-a-window-class)
-  - [update() vs. updateDisplay() in windows](#update-vs-updatedisplay-in-windows)
   - [Anchored vs. Non-anchored](#anchored-vs-non-anchored)
   - [Window Config](#window-config)
 
@@ -24,7 +21,6 @@ LunaKit is a C++ add-on to Super Mario Odyssey, built off of [CraftyBoss's ImGui
   - [Creating a category](#creating-a-cateogry)
   - [Adding a category to a window](#adding-a-category-to-a-window)
   - [Good practices for categories](#good-practices-for-categories)
-  - [update() vs. updateDisplay() in categories](##update-vs-updatedisplay-in-categories)
 
 - [Home Bar Items (homemenu/HomeMenuBase)](#home-bar-items)
   - [What is the home bar](#what-is-the-home-bar)
@@ -74,14 +70,6 @@ LunaKit's current version is found at the very top of the DevGuiManager header a
 It is recommended this string is updated to a new value any time a new feature/major change is added (new window, new feature, major overhaul, ect.) _This is not just as a note of current version for developers!!_ The current version is used to make sure the LunaKit save data is never using outdated information and causing issues.  
 _[Jump to table of contents](#welcome-to-the-lunakit-docs)_
 
-## Adding Windows to list
-Update this! In the process of replacing manual copy-paste-y constructor and push with template factory function  
-_[Jump to table of contents](#welcome-to-the-lunakit-docs)_
-
-## Adding Home Bar Tabs to list
-Update this! In the process of replacing manual copy-paste-y constructor and push with template factory function  
-_[Jump to table of contents](#welcome-to-the-lunakit-docs)_
-
 ## update() vs. updateDisplay() in manager
 ```cpp
 void update(); // Update is always called every frame (on the sequence)
@@ -119,7 +107,9 @@ _[Jump to table of contents](#welcome-to-the-lunakit-docs)_
 # Windows
 
 ## What is a window?
-Every LunaKit window is a box inheriting from the WindowBase class and registered in the windows array of the DevGuiManger. _Note this excludes the home bar despite technically being a window, and includes both anchored and non-anchored windows_ 
+Every LunaKit window is a box inheriting from the WindowBase class and registered in the windows array of the DevGuiManger. _Note this excludes the home bar despite technically being a window, and includes both anchored and non-anchored windows, essentially any window class registered in the manager's window PtrArray_   
+
+Windows have two update functions, `updateWin()` and `tryUpdateWinDisplay()`, for more information on these, check the [update() vs. updateDisplay()](#update-vs-updatedisplay) docs above!
 
 ## Creating a Window Class
 Creating a window class is designed to be quite simple, only needing to override four functions for most functionality.  Each window has four main functions intended to be overridden by child classes, the **constructor**, **updateWin**, **tryUpdateWinDisplay**, and **setupAnchor**  
@@ -148,4 +138,51 @@ private:
 
 Please note that you don't need to override every single one of these functions if you aren't using them! For example, if your window is in the standard anchor list, there is no reason to override **setupAnchor**. If you want to see how these functions are implemented in the cpp files, look at the other already created windows as a reference.  
 
-Once you have your window created, add it to the Manager's window list by following [this part of the manager documentation](#adding-windows-to-list)!
+Once you have your window created, you'll need to add it to the window list in the Manager! This can be done by going to the function `DevGuiManager::createElements()` at the top of the cpp file. Inside here you can add your window by adding a new call to `createWindow` like this!
+```cpp
+createWindow<WindowBase>("Window Name", true/false: isActiveByDefault, true/false: isInAnchorList, int: anchorPages);
+```
+
+The class in <> will determine what type of window is being created  
+The window name string will determine the name of each window in the title bar (VERY IMPORTANT EVERY WINDOW HAS A UNIQUE NAME!!)  
+The `isActiveByDefault` boolean determines if (on a blank/new LunaKit save file) if the window is already open  
+The `isInAnchorList` boolean determines if space should be made for this window when creating the list of anchored windows. [More info on anchors here](#anchors)
+The `anchorPages` integer sets how much space will be given for your window (IF ANCHORED). Most windows should use 1 here, but if you need more room, this can be increased.  
+
+## Anchored vs. Non-Anchored
+There are two types of windows, anchored and non-anchored.  
+For more general information on the anchor system as a whole, [read this first](#anchors)
+
+Anchored Windows: These types of windows are always positioned in a straight bar on any edge of the screen and their size is calculated based on what other windows are open (and how many pages each window takes up). Creating an anchored window is as simple as setting the `isAnchor` bool in the `createWindow<>()` to true and _not_ overriding the `setupAnchor()` function in your child class.  
+
+Non-Anchored Windows: Creating a non-anchored window is a good bit more complex. These windows can be manually positioned anywhere on the screen, but this takes care to avoid overlap with the anchored section regardless of where the user decides to place their anchored windows. Start by adding your window to the `createWindow<>()` list with the `isAnchor` bool set to false. After this you'll need to override the `setupAnchor()` function to calculate your windows position and size manually. There is any number of ways you can do this, but here is the FPS window's custom anchor setup as an example.
+
+```cpp
+    WinAnchorType type = mParent->getAnchorType();
+
+    // Setup window's position based on the anchor type
+    switch(type) {
+        case WinAnchorType::ANC_TOP:
+            mConfig.mTrans = ImVec2(0, mConfig.mScrSize.y - mConfig.mSize.y);
+            break;
+        case WinAnchorType::ANC_BOTTOM:
+            mConfig.mTrans = ImVec2(0, mConfig.mMinimumY);
+            break;
+        case WinAnchorType::ANC_LEFT:
+            mConfig.mTrans = ImVec2(mConfig.mScrSize.x - mConfig.mSize.x, mConfig.mMinimumY);
+            break;
+        case WinAnchorType::ANC_RIGHT:
+            mConfig.mTrans = ImVec2(0, mConfig.mMinimumY);
+            break;
+        default:
+            break;
+    }
+
+    ImGui::SetWindowPos(mConfig.mTrans);
+    ImGui::SetWindowSize(mConfig.mSize);
+```
+
+This example picks a corner not already occupied and sets the position and size based on where everything else has been positioned. If you (for some reason) wanted a small window in the dead center of the screen, you can easily do that by setting the position and scale to preset vectors and avoid calculations based on the anchor. Depends on a case by case basis.
+
+## Window Config
+Window Config is an additional struct included in every window (through the member `mConfig`)  WRITE MORE LATER OKAY BYE (THESE DOCS TAKE SO LONG TO WRITEEEEE)
