@@ -70,7 +70,7 @@ LunaKit's current version is found at the very top of the DevGuiManager header a
 It is recommended this string is updated to a new value any time a new feature/major change is added (new window, new feature, major overhaul, ect.) _This is not just as a note of current version for developers!!_ The current version is used to make sure the LunaKit save data is never using outdated information and causing issues.  
 _[Jump to table of contents](#welcome-to-the-lunakit-docs)_
 
-## update() vs. updateDisplay() in manager
+## update() vs. updateDisplay()
 ```cpp
 void update(); // Update is always called every frame (on the sequence)
 void updateDisplay(); // Update display is only used when the menu is currently open
