@@ -75,7 +75,7 @@ void updateDisplay(); // Update display is only used when the menu is currently 
 ```
 The manager runs two seperate update functions during a frame, **update()** and **updateDisplay()**. Here are the key differences between these functions:  
   
-**update()**: Update is called every frame off of the HakoniwaSequence hook, mainly used to execute code that affects the game. A good example of this is setting a boolean on clicking a box in updateDisplay(), and then handling that interaction in update(). In the update function, you have no control over the ImGui display and it is not recommended to try and use anything from the ImGui library in this function. It's worth noting that home menu tabs do NOT have standard update functions, everything set by those tabs should be run during the display update. _This function is always called every frame, even if the interface is closed_  
+**update()**: Update is called every frame off of the HakoniwaSequence hook, mainly used to execute code that affects the game. A good example of this is setting a boolean on clicking a box in updateDisplay(), and then handling that interaction in update(). In the update function, you have no control over the ImGui display and it is not recommended to try and use anything from the ImGui library in this function. _This function is always called every frame, even if the interface is closed_  
   
 **updateDisplay()**: This function is called far later during ImGui's drawing process and is responsible for rendering every window, home menu tab, and everything else visual. Most features share updateDisplay functions that are called off of the manager including Windows, Home Tabs, and Categories. You can add your own code into this through classes that inherit from these classes and override their updateDisplay functions. _This function is not called if the interface is closed (hiding the windows with the left stick does not count as closed, code will still be run)_    
 _[Jump to table of contents](#welcome-to-the-lunakit-docs)_
@@ -246,12 +246,14 @@ public:
     HomeMenuCustom(DevGuiManager* parent, const char* menuName);
 
     void updateMenu() override;
+    void updateMenuDisplay() override;
+
 private:
     // Members and functions only accessible here
 };
 ```
+For information on the two different update functions, read the [update() vs. updateDisplay()](#update-vs-updatedisplay) docs from the manager. If your code only displays information without editing anything, it is likely you don't need to override the `updateMenu()` function
 
-One key note is that home bars do NOT share the functionality of windows of having a update and updateDisplay as separate functions. This is due to the fact that all functionality from these are triggered on click or setting flags, not something that needed to be run every frame like windows.  
 _[Jump to table of contents](#welcome-to-the-lunakit-docs)_
 
 ## Adding a home bar item
