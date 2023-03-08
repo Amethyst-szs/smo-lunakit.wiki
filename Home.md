@@ -12,6 +12,7 @@ If you're here to create plugins or modify LunaKit, look at the sidebar! There y
   - [Parameter Editor](#parameter-editor)
   - [Info Viewer](#info-viewer)
   - [Memory Manager](#memory-manager)
+  - [Actor Browser](#actor-browser)
   - [FPS Window](#fps-window)
 - [Building from Source](#building-from-source)
 
@@ -37,7 +38,7 @@ Each one of these menus are designed to be very simple to navigate, however addi
 
 ## Parameter Editor
 ![Screenshot](https://user-images.githubusercontent.com/62185604/221371720-35dd2367-ded4-4060-b9d1-0f1266224731.png)  
-This window is a compilation of different settings related to the player, save file, and also the game's primitive rendering system! This window features tool tips to inform you of anything that you may not have known!
+This window is a compilation of different settings related to the player and save file! This window features tool tips to inform you of anything that you may not have known!
 
 ## Info Viewer
 This window is not complete at the time of writing! Will update with more information soon!
@@ -51,6 +52,10 @@ The Memory Manager window is a fast way of viewing lots of information about the
 - Scene Heap (All memory related to the currently loaded stage)
 - Scene Resource Heap (All assets loaded into memory by the current stage, not the the WorldList)
 - World Resource Heap (All assets loaded by the WorldList to persist between stages inside that specific world)
+
+## Actor Browser
+Search for any object loaded in the current stage with an on-screen keyboard, favorite different actors, and more!  
+More information written here soon!
 
 ## FPS Window
 ![Screenshot](https://user-images.githubusercontent.com/62185604/221372405-649d102d-ecf4-41ca-8711-b809b7730012.png)  
