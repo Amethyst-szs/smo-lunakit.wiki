@@ -35,8 +35,10 @@ LunaKit is a C++ add-on to Super Mario Odyssey, built off of [CraftyBoss's ImGui
   - [How to access your setting](#how-to-access-your-setting)
   - [Adding settings hooks](#adding-settings-hooks)
 
-- [Primitives (DevGuiPrimitive)](#primitives)
+- [Primitives (primitives/PrimitiveQueue)](#primitives)
   - [What is the Primitive Renderer](#what-is-the-primitive-renderer)
+  - [Pushing an object](#pushing-an-object)
+  - [Adding new types](#adding-new-types)
 
 - [Theme (theme/DevGuiTheme)](#themes)
   - [What are themes](#what-are-themes)
@@ -336,5 +338,7 @@ _[Jump to table of contents](#welcome-to-the-lunakit-docs)_
 # Primitives
 
 ## What is the Primitive Renderer
-The primitive renderer is a built in feature of al (Action Library) that can be used in Mario Odyssey to draw basic debug shapes on top of the game world. LunaKit has a system in place for handling the primitive renderer, existing as DevGuiPrimitive. This feature is (at the time of writing) not particularly robust. In the future, it would be ideal to include an API that you can push different objects to and the rendering would be handled automatically, but this is a future feature that does not currently exist. If you want to expand the functionality of this feature, please refer to the code itself!  
+The primitive renderer is a built in feature of al (Action Library) that can be used in Mario Odyssey to draw basic debug shapes on top of the game world. Using this system is rather complicated however, requiring setting up a lot of functions that can clutter and de-organize projects.  
+
+This feature is expanded upon using LunaKit with the PrimitiveQueue system. It can be accessed from anywhere off of the Manager's `getPrimitiveQueue()` function. From here, you can push objects into the list from anywhere with a bunch of easy to use classes and they'll be rendered whenever the LunaKit interface is open! How nifty is that!  
 _[Jump to table of contents](#welcome-to-the-lunakit-docs)_
