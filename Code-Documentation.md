@@ -9,6 +9,7 @@ LunaKit is a C++ add-on to Super Mario Odyssey, built off of [CraftyBoss's ImGui
   - [Current Application Version](#current-application-version)
   - [update() vs. updateDisplay()](#update-vs-updatedisplay)
   - [Anchors](#anchors)
+  - [Popups and On-Screen Keyboard](#popups-and-on-screen-keyboard)
 
 - [Windows (windows/WindowBase)](#windows)
   - [What is a window](#what-is-a-window)
@@ -100,6 +101,17 @@ enum WinAnchorType {
 ```
 
 Window positions and sizes are refreshed any time that **refreshAnchor()** or **setAnchorType()** is called, the exact positioning of these windows is determined based on the Window's **setupAnchor()** function. Each window has can either be anchored or non-anchored, as well as having total anchor pages. The amount of pages determines the size of the window, the larger the number the more room will be given (proportional to total open windows/pages) More detail given at [Anchored vs. Non-anchored](#anchored-vs-non-anchored) in the [Window Documentation](#windows-windowbase).  
+_[Jump to table of contents](#welcome-to-the-lunakit-docs)_
+
+## Popups and On-Screen Keyboard
+LunaKit contains a popups folder featuring a custom made on-screen keyboard! In order to avoid requiring you to plugin a keyboard for text input, this feature exists to make it easier to support text input. The popup system is not nearly as robust as many other systems and there is no base class for popups, so if you want to make your own, reference the keyboard and see how it works!  
+
+In order to utilize the on-screen keyboard, access the DevGuiManager and call  
+```cpp
+tryOpenKeyboard(uint16_t maxChars, const char** output, bool* isKeyboardOpen)
+```
+
+As you type in the keyboard, it will automatically update the output and isKeyboardOpen ptrs that you pass it, allowing anything else to read the current information and state of the keyboard!  
 _[Jump to table of contents](#welcome-to-the-lunakit-docs)_
 
 # Windows
