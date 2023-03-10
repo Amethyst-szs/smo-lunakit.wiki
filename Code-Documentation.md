@@ -42,14 +42,14 @@ LunaKit is a C++ add-on to Super Mario Odyssey, built off of [CraftyBoss's ImGui
 
 - [Theme (theme/DevGuiTheme)](#themes)
   - [What are themes](#what-are-themes)
-  - [Creating custom themes](#creating-custom-themes)
+  - [Creating custom themes](https://github.com/Amethyst-szs/smo-lunakit/wiki/LunaKit-Theme-Plugins)
   - [How does the theme loader work](#how-does-the-theme-loader-work)
 
 - [Save Data (savedata/DevGuiSaveData)](#save-data)
   - [What is the LunaKit save data](#what-is-the-lunakit-save-data)
   - [Where is the LunaKit save data](#where-is-the-lunakit-save-data)
   - [Understanding file writing](#understanding-file-writing)
-  - [Editing save read write](#editing-save-read-write)
+  - [Editing save read write](#editing-save-readwrite)
   - [Important disclaimer](#important-disclaimer)
 
 - [Initialization (main.cpp)](#initalization)
@@ -341,4 +341,56 @@ _[Jump to table of contents](#welcome-to-the-lunakit-docs)_
 The primitive renderer is a built in feature of al (Action Library) that can be used in Mario Odyssey to draw basic debug shapes on top of the game world. Using this system is rather complicated however, requiring setting up a lot of functions that can clutter and de-organize projects.  
 
 This feature is expanded upon using LunaKit with the PrimitiveQueue system. It can be accessed from anywhere off of the Manager's `getPrimitiveQueue()` function. From here, you can push objects into the list from anywhere with a bunch of easy to use classes and they'll be rendered whenever the LunaKit interface is open! How nifty is that!  
+_[Jump to table of contents](#welcome-to-the-lunakit-docs)_
+
+# Themes
+
+## What are themes
+Themes are different visual configurations of LunaKit with different properties and colors made using ImGui's style system, however in this case these are presets loaded off the SD card and made easy to edit! Different themes can be accessed in the Windows section of the home bar.  
+![Default](https://user-images.githubusercontent.com/62185604/220538410-4a39eac2-be2a-4a73-a573-31fa5d28f5d7.png)  
+_[Jump to table of contents](#welcome-to-the-lunakit-docs)_  
+
+## [Creating custom themes](https://github.com/Amethyst-szs/smo-lunakit/wiki/LunaKit-Theme-Plugins)
+
+## How does the theme loader work
+The theme loader works quite similar to the save data system's read function if you've already seen that, but with some extra steps.  
+
+On game startup, the system will navigate to `sd:/LunaKit/LKData/Themes/` inside the `setupDirectoryInfo()` function. This creates a dynamically sized array full of the name of each and every file in this folder. _Note that there should be nothing placed in this folder other than .byml files!_  
+
+After collecting this list of files, the helper function `FsHelper::loadFileFromPath();` is used to read all the bytes from each byml file and construct `al::ByamlIter` classes, each of which contains the root of each theme. This loading process also sets the default theme based on if the theme has a flags sub-iter marking it as default. Only one theme should have this, and it is necessary due to the order of themes rarely being consistent between users.
+
+If you're looking to add new theme parameters, look in the `tryUpdateTheme()` section, it should be quite easy to expand the color and parameter options provided, plus including completely new features outside those if you are so inclined! Just remember that if you do add new features, don't assume every theme file will have them! Include safety checks and make sure the process can still run smoothly without them.  
+_[Jump to table of contents](#welcome-to-the-lunakit-docs)_
+
+# Save Data
+
+## What is the LunaKit save data
+Unlike nearly every other mod (at least of the current times) this mod does _not_ write it's save information into the user's save data but instead to the SD card! This has a lot of advantages including added storage space, easier access, and it doesn't get erased if you boot the game without the mod! This file is erased and your save is reset if you update/downgrade your LunaKit version because it cannot be guaranteed that compatibility will be preserved between versions.
+_[Jump to table of contents](#welcome-to-the-lunakit-docs)_
+
+## Where is the LunaKit save data
+The LunaKit save data is stored at `sd:/LunaKit/LKData/data.byml`  
+If you want to edit this file externally through a byml editor, you're welcome to, just be aware that it is possible to break things if you mess with it too much, so proceed with caution!  
+_[Jump to table of contents](#welcome-to-the-lunakit-docs)_
+
+## Understanding file writing
+Writing files is one of the most complicated parts of LunaKit, however it's been abstracted to the best of my ability to keep it accessible. This section will cover how it works on a technical level and the next will cover how to edit for changing/adding features.  
+
+There are three key pieces to file writing, a `DevGuiWriteStream` (`sead::WriteStream`), a `sead::RamWriteStream`, and a `al::ByamlWriter`. Each one of these has a very different function, detailed below:  
+
+**al::ByamlWriter**: The simplest of the three classes, this is responsible for creating the byml that's going to be written to the SD card, and takes up the majority of the write function. Works by just adding iters and values to the list and the class handles all the information storage itself. However, this class is unusable unless you can write to a stream, speaking of which:
+
+**DevGuiWriteStream (aka sead::WriteStream)**: This class is a custom implementation of sead::WriteStream. This class is responsible for taking the information from the `ByamlWriter` and pushing it into a buffer that can written to the SD card. That being said, a WriteStream cannot directly access a buffer which leads me tooo:
+
+**sead::RamWriteStream**: Despite sounding a lot like the above class, they have totally different uses. This class is included by the write stream and this is what is responsible for writing the information to the buffer. This is the least important part to know about if you're just working with the completed save system, but it's important to remember that this is a very useful class to use when working with WriteStream classes.  
+
+Once this all is complete, you can just write with the FsHelper!
+_[Jump to table of contents](#welcome-to-the-lunakit-docs)_
+
+## Editing save read/write
+
+_[Jump to table of contents](#welcome-to-the-lunakit-docs)_
+
+## Important disclaimer
+
 _[Jump to table of contents](#welcome-to-the-lunakit-docs)_
