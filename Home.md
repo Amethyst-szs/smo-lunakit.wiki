@@ -17,9 +17,16 @@ If you're here to create plugins or modify LunaKit, look at the sidebar! There y
 - [Building from Source](#building-from-source)
 
 # Controls  
-Open the interface by holding ZR + R and tapping L  
-Hide windows by pressing L-Stick  
-Navigate interface with a mouse  
+
+General controls:
+ - Open the interface by holding ZR + R and tapping L
+ - Hide windows by pressing L-Stick
+
+Mouse controls:
+ - Click on different elements with your mouse! Just plug a mouse into your switch dock and it should work instantly!
+
+Controller controls:
+ - Only intended to be used if you don't have a mouse to use!
 
 # Features
 LunaKit features a large variety of different tools and features to help everyone from players to speedrunners to glitch hunters to developers! This section will break down each and every feature that LunaKit has to offer!  
