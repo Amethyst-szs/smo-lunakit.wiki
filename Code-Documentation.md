@@ -65,10 +65,12 @@ _[Jump to table of contents](#welcome-to-the-lunakit-docs)_
 ## Current Application Version
 LunaKit's current version is found at the very top of the DevGuiManager header as **LUNAKITVERSION**  
 ```cpp
-// Current version of the application (change this if you make changes, especially changes that effect the save data!)
-#define LUNAKITVERSION "V1"
+// Current version of the application
+#define LUNAKITVERSION "v1.0-Dev"
 ```
 It is recommended this string is updated to a new value any time a new feature/major change is added (new window, new feature, major overhaul, ect.) _This is not just as a note of current version for developers!!_ The current version is used to make sure the LunaKit save data is never using outdated information and causing issues.  
+
+The format of the version is always v`Major Version`.`Minor Version` and then -Dev is appended if you're working on the developer branch. If you need to increment the version multiple times on the dev branch, increase to Dev2, Dev3, ect.  
 _[Jump to table of contents](#welcome-to-the-lunakit-docs)_
 
 ## update() vs. updateDisplay()
