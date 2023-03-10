@@ -388,9 +388,38 @@ Once this all is complete, you can just write the buffer to the SD card using th
 _[Jump to table of contents](#welcome-to-the-lunakit-docs)_
 
 ## Editing save read/write
+When editing any part of the save file, you'll need to edit both the read AND write, only editing one won't get anything done. The `DevGuiSaveData` class has both a read and write function which you can modify.  
+
+Write: When writing information to the file, you usually don't have to directly work with the buffer or any other complex element of the saving, just adding more calls to the `ByamlWriter` should work! Here's an example of adding a category (iter) called "Example" and adding two strings and an integer.
+```cpp
+    file.pushHash("Example");
+
+    file.addString("IPAddress", "192.168.69.420");
+    file.addString("AnotherThings", "Wowie");
+    file.addInt("Value", 22);
+
+    file.pop();
+```
+The function must always start with a `pushHash()` and end with a `pop()` to ensure the root iter is made and then completed.
+
+Read: When reading from the save file, you'll need safety checks and to use the `al::ByamlIter` functions to read through the iter (and sub-iters). Here's an example of reading an int from a test key:
+```cpp
+    int test;
+    if(root.tryGetIntByKey(&test, "ExampleKey")) {
+        // Use value grabbed from save here
+    }        
+```
 
 _[Jump to table of contents](#welcome-to-the-lunakit-docs)_
 
 ## Important disclaimer
+If you're writing a LOT of data to the SD card, you might run into trouble! By default the work buffer is sized at 0x1000 (4096) bytes, which is plenty of space for most people but if you're modifying this system to write a lot of data and cross over the 4KB line, you're gonna run into problems! Make sure to increase the work buffer size in the save data header if you're going past this point.  
+_[Jump to table of contents](#welcome-to-the-lunakit-docs)_  
 
-_[Jump to table of contents](#welcome-to-the-lunakit-docs)_
+# Initalization
+These docs will not go in depth about the inner workings of ImGui or the switch implementation of ImGui, look at Crafty's ImGui base repo for more information there. There are two main points of interest when working with the init process.
+
+`exl_main`: This is located at the bottom of the main.cpp file and creates all the ExLaunch hooks. The main relevant sections for this include the UpdateLunaKit hook, the GameSystemInit hook, and the function for initing all settings hooks. The settings hooks are located in `devgui/settings/HooksSettings` and is where all hooks pretaining to the settings system should be located!
+
+`GameSystemInit Hook`: This hook is where LunaKit gets it's singleton prepared and inited (along with the original debug text writer, which likely won't be used and might be scrapped in the future)!  
+_[Jump to table of contents](#welcome-to-the-lunakit-docs)_  
