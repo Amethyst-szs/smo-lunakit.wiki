@@ -1,6 +1,6 @@
 # Welcome to the LunaKit Docs
 
-_Last updated March 3rd 2023_  
+_Last updated March 10th 2023_  
 
 LunaKit is a C++ add-on to Super Mario Odyssey, built off of [CraftyBoss's ImGui ExLaunch Base Repo](https://github.com/CraftyBoss/SMO-Exlaunch-Base/tree/imgui). This program is designed to be extremely modular and customizable for adding or editing its features. Every major element of LunaKit will be covered in this documentation wiki page, please refer to the table of contents below OR click the links in the code itself to jump straight to that part of the documentation
 
@@ -365,7 +365,7 @@ _[Jump to table of contents](#welcome-to-the-lunakit-docs)_
 # Save Data
 
 ## What is the LunaKit save data
-Unlike nearly every other mod (at least of the current times) this mod does _not_ write it's save information into the user's save data but instead to the SD card! This has a lot of advantages including added storage space, easier access, and it doesn't get erased if you boot the game without the mod! This file is erased and your save is reset if you update/downgrade your LunaKit version because it cannot be guaranteed that compatibility will be preserved between versions.
+Unlike nearly every other mod (at least of the current times) this mod does _not_ write it's save information into the user's save data but instead to the SD card! This has a lot of advantages including added storage space, easier access, and it doesn't get erased if you boot the game without the mod! This file is erased and your save is reset if you update/downgrade your LunaKit version because it cannot be guaranteed that compatibility will be preserved between versions.  
 _[Jump to table of contents](#welcome-to-the-lunakit-docs)_
 
 ## Where is the LunaKit save data
@@ -384,7 +384,7 @@ There are three key pieces to file writing, a `DevGuiWriteStream` (`sead::WriteS
 
 **sead::RamWriteStream**: Despite sounding a lot like the above class, they have totally different uses. This class is included by the write stream and this is what is responsible for writing the information to the buffer. This is the least important part to know about if you're just working with the completed save system, but it's important to remember that this is a very useful class to use when working with WriteStream classes.  
 
-Once this all is complete, you can just write with the FsHelper!
+Once this all is complete, you can just write the buffer to the SD card using the handy FsHelper function! This process is the slowest and does cause lag due to being on the same thread as the rest of the interface, but assuming you have a half-decent SD card it should freeze for less than a frame or two!  
 _[Jump to table of contents](#welcome-to-the-lunakit-docs)_
 
 ## Editing save read/write
