@@ -356,7 +356,8 @@ There are a few important notes about this system however:
 - The max amount of pushes you can do in a single frame is determined by the private const member `mMaxQueueSize`, going over this can cause issues!
 - Not every push type is equal in performance. For example, pushing 100 area types is far far less performant than 100 lines.
 - Points drawn when there is no scene are automatically cleared, so there's nothing to worry about if you accidentally push outside of a scene, although it's recommended to check anyways for performance.
-- The points are drawn at the very end of the manager's `update()` function, so it's recommended to do your pushes in your window or menu's update function, not their `updateDisplay()` to make sure they show up on the same frame they are pushed.
+- The points are drawn at the very end of the manager's `update()` function, so it's recommended to do your pushes in your window or menu's update function, not their `updateDisplay()` to make sure they show up on the same frame they are pushed  
+_[Jump to table of contents](#welcome-to-the-lunakit-docs)_
 
 ## Adding new types
 There is no super fast way to add new types, but you'll want to look at the `PrimitiveTypes.h` header. Follow these steps to ensure functionality of your new type:
@@ -378,7 +379,8 @@ public:
 };
 ```
 - Implement the render function in `PrimitiveTypes.cpp`
-- Add new function to queue header implementing push function
+- Add new function to queue header implementing push function  
+_[Jump to table of contents](#welcome-to-the-lunakit-docs)_
 
 # Themes
 
