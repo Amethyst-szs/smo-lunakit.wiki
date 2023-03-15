@@ -336,7 +336,6 @@ int getTotalSettings() { return mSettings.size(); }
 ```
 These functions are more general tools intended for iterating over the entire list, including the ability to get a SettingsEntry in it's entirety by index and the total size of the list.  
 _[Jump to table of contents](#welcome-to-the-lunakit-docs)_
-
 # Primitives
 
 ## What is the Primitive Renderer
@@ -344,6 +343,42 @@ The primitive renderer is a built in feature of al (Action Library) that can be 
 
 This feature is expanded upon using LunaKit with the PrimitiveQueue system. It can be accessed from anywhere off of the Manager's `getPrimitiveQueue()` function. From here, you can push objects into the list from anywhere with a bunch of easy to use classes and they'll be rendered whenever the LunaKit interface is open! How nifty is that!  
 _[Jump to table of contents](#welcome-to-the-lunakit-docs)_
+
+## Pushing an object
+In order to push a new item into the Primitive Queue, you'll need need access to the queue class which can accessed from `DevGuiManager::getPrimitiveQueue()`  
+
+From here, call one of the push functions with all the requested parameters it will get rendered in game. Here's an example of what the flow of pushing a point looks like  
+```cpp
+queue->pushPoint(al::getTrans(player), 25.f, {1.f, 0.3f, 0.3f, 1.f});
+```
+
+There are a few important notes about this system however:  
+- The max amount of pushes you can do in a single frame is determined by the private const member `mMaxQueueSize`, going over this can cause issues!
+- Not every push type is equal in performance. For example, pushing 100 area types is far far less performant than 100 lines.
+- Points drawn when there is no scene are automatically cleared, so there's nothing to worry about if you accidentally push outside of a scene, although it's recommended to check anyways for performance.
+- The points are drawn at the very end of the manager's `update()` function, so it's recommended to do your pushes in your window or menu's update function, not their `updateDisplay()` to make sure they show up on the same frame they are pushed.
+
+## Adding new types
+There is no super fast way to add new types, but you'll want to look at the `PrimitiveTypes.h` header. Follow these steps to ensure functionality of your new type:
+- Add new entry to enum at top of types header
+- Make a new type class, using this as a reference:
+```cpp
+class PrimitiveTypeCustom : public PrimitiveTypeBase {
+public:
+    PrimitiveTypeCustom(int parameter)
+        : PrimitiveTypeBase(PrimitiveTypes::PRIM_CUSTOM)
+    {
+        mParameter = parameter;
+    }
+    ~PrimitiveTypeCustom() override {}
+
+    int mParameter;
+
+    void render() override;
+};
+```
+- Implement the render function in `PrimitiveTypes.cpp`
+- Add new function to queue header implementing push function
 
 # Themes
 
