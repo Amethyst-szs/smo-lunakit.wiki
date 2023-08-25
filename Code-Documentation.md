@@ -1,6 +1,7 @@
 # Welcome to the LunaKit Docs
 
-_Last updated March 10th 2023_  
+_Last updated August 24th 2023_  
+_Note that the docs are for v1.1 of LunaKit, so some info my be incorrect, and will (hopefully) be updated soon!_
 
 LunaKit is a C++ add-on to Super Mario Odyssey, built off of [CraftyBoss's ImGui ExLaunch Base Repo](https://github.com/CraftyBoss/SMO-Exlaunch-Base/tree/imgui). This program is designed to be extremely modular and customizable for adding or editing its features. Every major element of LunaKit will be covered in this documentation wiki page, please refer to the table of contents below OR click the links in the code itself to jump straight to that part of the documentation
 
@@ -63,14 +64,9 @@ This class is a singleton, meaning there is only one static instance of it that 
 _[Jump to table of contents](#welcome-to-the-lunakit-docs)_
 
 ## Current Application Version
-LunaKit's current version is found at the very top of the DevGuiManager header as **LUNAKITVERSION**  
-```cpp
-// Current version of the application
-#define LUNAKITVERSION "v1.0-Dev"
-```
-It is recommended this string is updated to a new value any time a new feature/major change is added (new window, new feature, major overhaul, ect.) _This is not just as a note of current version for developers!!_ The current version is used to make sure the LunaKit save data is never using outdated information and causing issues.  
+LunaKit's current version is determined at compile time by the tags of the git repo!
 
-The format of the version is always v`Major Version`.`Minor Version` and then -Dev is appended if you're working on the developer branch. If you need to increment the version multiple times on the dev branch, increase to Dev2, Dev3, ect.  
+If working on a fork of this repo, the only way to update the version is by adding a new tag to your repo and then recompiling, this will change the LunaKit version to match the name of your tag. The format of the version is always following semantic versioning with `v#.#.#`  
 _[Jump to table of contents](#welcome-to-the-lunakit-docs)_
 
 ## update() vs. updateDisplay()
